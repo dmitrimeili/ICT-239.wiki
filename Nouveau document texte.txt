@@ -1,0 +1,19 @@
+Installer sudo et créer un utilisateur admin 
+
+	https://www.ubuntupit.com/how-to-add-or-create-sudo-user-in-linux-system-quickstart/
+
+	apt-get install sudo
+
+	sudo adduser admin
+	sudo usermod -aG sudo admin
+	groups admin // pour voir a quel groupe appartient le user admin
+
+Enlever la demande de mdp quand on utilise sudo
+	https://www.makeuseof.com/using-sudo-without-password/
+
+	sudo visudo
+	Ajouter admin ALL=(ALL) NOPASSWD: ALL sous # User privilege specification
+
+Pour se connecter sur le srv avec le cmder : user@IpAddress ex 
+
+Pour check si le status du ssh systemctl status ssh
