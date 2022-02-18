@@ -39,8 +39,9 @@
 	https://www.makeuseof.com/using-sudo-without-password/
 
 	sudo visudo
-	Sous # User privilege specification
-		Ajouter NomUser ALL=(ALL) NOPASSWD: ALL
+	Sous # Allow members of group sudo to execute any command
+	modifier le %sudo en ca
+	%sudo   ALL=(ALL) NOPASSWD: ALL
 
     Verifier que la commande existe dans le visudo
       # Allow members of group sudo to execute any command
@@ -53,3 +54,7 @@
 
     modifier
       #PermitRootLogin prohibit-password --> PermitRootLogin yes
+
+### Créer une clé ssh
+
+		ssh-keygen
