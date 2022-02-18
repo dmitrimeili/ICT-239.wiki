@@ -24,7 +24,7 @@
 	# adduser NomUser
 	si ca marche pas exit jusqu'au premier login et se connecter en root
 
-### Instaler sudo
+### Installer sudo
 	https://www.ubuntupit.com/how-to-add-or-create-sudo-user-in-linux-system-quickstart/
 
 	# apt-get install sudo
@@ -41,3 +41,15 @@
 	sudo visudo
 	Sous # User privilege specification
 		Ajouter NomUser ALL=(ALL) NOPASSWD: ALL
+
+    Verifier que la commande existe dans le visudo
+      # Allow members of group sudo to execute any command
+      %sudo   ALL=(ALL:ALL) ALL
+
+### Laisser la possibilté de se connecter en root en ssh
+
+    modifier le fichier sshd_config
+      nano /etc/ssh/sshd_config
+
+    modifier
+      #PermitRootLogin prohibit-password --> PermitRootLogin yes

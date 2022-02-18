@@ -1,19 +1,42 @@
-Installer sudo et créer un utilisateur admin 
+Installer ssh 
 
+	# apt-get install openssh-server
+
+	Pour check si le status du ssh
+		systemctl status ssh
+
+	Demarer ssh si disable
+		systemctl enable ssh
+		systemctl start ssh
+	Desactiver ssh
+		systemctl disable ssh
+
+	Pour se connecter sur le srv avec le cmder 
+		user@IpAddress ex 
+
+Créer un utilisateur
+
+	# adduser NomUser
+	si ca marche pas exit jusqu'au premier login et se connecter en root
+
+Instaler sudo
 	https://www.ubuntupit.com/how-to-add-or-create-sudo-user-in-linux-system-quickstart/
 
-	apt-get install sudo
+	# apt-get install sudo	
+	
+	Donner les droit sudo a un utilisateur
+		# usermod -aG sudo NomUser
+		groups NomUser // pour voir a quel groupe appartient le user 
 
-	sudo adduser admin
-	sudo usermod -aG sudo admin
-	groups admin // pour voir a quel groupe appartient le user admin
+	
 
 Enlever la demande de mdp quand on utilise sudo
 	https://www.makeuseof.com/using-sudo-without-password/
 
 	sudo visudo
-	Ajouter admin ALL=(ALL) NOPASSWD: ALL sous # User privilege specification
+	Sous # User privilege specification
+		Ajouter NomUser ALL=(ALL) NOPASSWD: ALL 
 
-Pour se connecter sur le srv avec le cmder : user@IpAddress ex 
 
-Pour check si le status du ssh systemctl status ssh
+
+
