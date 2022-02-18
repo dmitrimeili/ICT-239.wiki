@@ -1,4 +1,43 @@
 # Welcome to the ICT-239 wiki!
 
-## Test
+
 ![Infrastructure LAMP](./img/Dessin1.jpg)
+
+### Installer ssh
+
+	# apt-get install openssh-server
+
+	Pour check si le status du ssh
+		systemctl status ssh
+
+	Demarer ssh si disable
+		systemctl enable ssh
+		systemctl start ssh
+	Desactiver ssh
+		systemctl disable ssh
+
+	Pour se connecter sur le srv avec le cmder
+		user@IpAddress ex
+
+### Créer un utilisateur
+
+	# adduser NomUser
+	si ca marche pas exit jusqu'au premier login et se connecter en root
+
+### Instaler sudo
+	https://www.ubuntupit.com/how-to-add-or-create-sudo-user-in-linux-system-quickstart/
+
+	# apt-get install sudo
+
+	Donner les droit sudo a un utilisateur
+		# usermod -aG sudo NomUser
+		groups NomUser // pour voir a quel groupe appartient le user
+
+
+
+### Enlever la demande de mdp quand on utilise sudo
+	https://www.makeuseof.com/using-sudo-without-password/
+
+	sudo visudo
+	Sous # User privilege specification
+		Ajouter NomUser ALL=(ALL) NOPASSWD: ALL
